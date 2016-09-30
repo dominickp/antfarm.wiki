@@ -1,7 +1,7 @@
 ## Receiving files from a webhook
 This workflow creates a webhook which accepts binary data. The workflow creates a new job from this data and saves it to a file in a local folder. The filename of the file is taken from a query string parameter.
 ```
-POST /hooks/proof/upload?filename="myFile.pdf"
+POST http://localhost:8081/hooks/proof/upload?filename="myFile.pdf"
 ```
 ```js
 var Antfarm = require('antfarm'),
