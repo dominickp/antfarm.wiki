@@ -6,7 +6,7 @@ A nest is a resource that holds or produces jobs. All nests have an arrive metho
 A [FolderNest](https://dominickp.github.io/antfarm/classes/foldernest.html) is one of the simplest nests. It refers to a directory accessible by Antfarm on the local filesystem. It can be constructed via the [createFolderNest](https://dominickp.github.io/antfarm/classes/antfarm.html) method.
 
 ### Auto managed folder
-Like a folder, but this root directory is automatically managed. You must use the _auto_managed_folder_directory_ option to use this feature. It can be constructed with the [createAutoFolderNest](https://dominickp.github.io/antfarm/classes/antfarm.html) method.
+Like a folder, but this root directory is automatically managed. You must use the _auto_managed_folder_directory_ option to use this feature. It can be constructed with the [createAutoFolderNest](https://dominickp.github.io/antfarm/classes/antfarm.html#createautofoldernest) method.
 
 ### FTP
 With an [FtpNest](https://dominickp.github.io/antfarm/classes/ftpnest.html), you can watch an FTP directory for new files every few minutes. It can be constructed via the [createFtpNest](https://dominickp.github.io/antfarm/classes/antfarm.html) method.
