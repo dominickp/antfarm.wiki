@@ -1,0 +1,62 @@
+## Overview
+Webhooks allow you to trigger tunnels with an HTTP request. To make use of webhooks, you must provide Antfarm a port to start its included web server:
+```js
+var af = new Antfarm({port:8081});
+// info    message > Server listening on: http://localhost:8081 actor > Environment
+```
+
+## Webhook nests
+Webhooks are created with the _createWebhookNest_ method of the [Antfarm](https://dominickp.github.io/antfarm/classes/antfarm.html) object. The two parameters this method takes are the route path and the HTTP method. If you provide "all" as the HTTP method or do not provide an HTTP method, any HTTP method will trigger this webhook.
+
+```js
+var get_webhook = af.createWebhookNest("my_get_web_hook", "get");
+var any_webhook = af.createWebhookNest("my_any_web_hook");
+```
+
+Just like any other nest, they are assigned to tunnels via the _watch_ method:
+
+```js
+tunnel.watch(get_webhook);
+```
+
+## Webhook jobs
+Jobs created from webhooks have methods to get the entire Node [http](https://nodejs.org/api/http.html) ServerRequest and ServerResponse objects. You can use these objects to access the headers or body of the request.
+
+```js
+tunnel.run(function(webhookJob){
+    var req = webhookJob.getRequest();
+    console.log(req.headers);
+});
+```
+
+### Accessing request body
+To make accessing the request body easier, some helper methods are available.
+
+If, for example, you are POSTing a raw string request body to your webhook, you can access it like so:
+```js
+webhookJob.getDataAsString(function(string){
+    console.log(string);
+});
+```
+
+If you're sending binary data, like files, to your webhook, you can use the following:
+```js
+webhookJob.getDataAsFileJob(function(fileJob){
+    fileJob.rename("myFile.zip");
+    fileJob.move(af.createFolderNest("/Users/dominickpeluso/Desktop/"));
+});
+```
+
+### Accessing request query parameters
+Query string parameters can easily be accessed by the following method:
+```js
+// Webhook URL: /hooks/my/hook?customer_id=MyCust
+var customer_id = webhookJob.getUrlParameter("customer_id");
+// customer_id => MyCust
+```
+You can also access all of them in an object:
+```js
+// Webhook URL: /hooks/my/hook?customer_id=MyCust&file_name=MyFile.zip
+var query = webhookJob.getUrlParameters();
+// query => {customer_id: "MyCust", file_name: "MyFile.zip"}
+```
