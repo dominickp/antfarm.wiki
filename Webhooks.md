@@ -4,21 +4,6 @@ Webhooks allow you to trigger tunnels with an HTTP request. To make use of webho
 var af = new Antfarm({port:8081});
 // info    message > Server listening on: http://localhost:8081
 ```
-## Available hooks
-When using webhooks, you can send a GET request to /hooks which will return a JSON array of available webhooks.
-
-_GET http://localhost:8081/hooks_
-```json[
-  {
-    "path": "/hooks/proof/create",
-    "nest": "proof,create",
-    "tunnel": "Webhook tunnel test",
-    "methods": {
-      "post": true
-    }
-  }
-]
-```
 
 ## Webhook nests
 Webhooks are created with the _createWebhookNest_ method of the [Antfarm](https://dominickp.github.io/antfarm/classes/antfarm.html) object. The two parameters this method takes are the route path and the HTTP method. If you provide "all" as the HTTP method or do not provide an HTTP method, any HTTP method will trigger this webhook.
@@ -81,4 +66,20 @@ You can also access all of them in an object:
 // Webhook URL: /hooks/my/hook?customer_id=MyCust&file_name=MyFile.zip
 var query = webhookJob.getUrlParameters();
 // query => {customer_id: "MyCust", file_name: "MyFile.zip"}
+```
+
+## Available hooks
+When using webhooks, you can send a GET request to /hooks which will return a JSON array of available webhooks.
+
+_GET http://localhost:8081/hooks_
+```json[
+  {
+    "path": "/hooks/proof/create",
+    "nest": "proof,create",
+    "tunnel": "Webhook tunnel test",
+    "methods": {
+      "post": true
+    }
+  }
+]
 ```
