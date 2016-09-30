@@ -1,0 +1,38 @@
+# Antfarm
+The Antfarm object is the factory that creates all of the basic components.
+```js
+var Antfarm = require('antfarm');
+```
+
+## Options
+When instantiating Antfarm, you may pass it an [antfarm options](https://dominickp.github.io/antfarm/interfaces/antfarmoptions.html) object.
+
+```js
+var Antfarm = require('../lib/antfarm'),
+    af = new Antfarm({
+        log_out_level: "warning"
+    });
+```
+
+## Loading workflow modules
+You can put your workflows in separate node modules in another directory and have Antfarm load them all.
+```js
+// Import Antfarm
+var Antfarm = require('../lib/antfarm'),
+    af = new Antfarm({});
+
+// Load your workflow directory
+af.loadDir("./workflows");
+```
+Your workflow files should export a function that takes an Antfarm object in its constructor, like so:
+```js
+// ./workflows/workflow_a.js
+var WorkflowA = function(antfarm){
+    var wf = this;
+    wf.af = antfarm;
+    wf.tunnel = wf.af.createTunnel("Workflow A");
+    // etc...
+};
+module.exports = WorkflowA;
+```
+
