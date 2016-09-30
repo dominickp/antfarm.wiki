@@ -11,7 +11,7 @@ var tunnel = af.createTunnel("My workflow");
 When instantiating Antfarm, you may pass it an [antfarm options](https://dominickp.github.io/antfarm/interfaces/antfarmoptions.html) object.
 
 ```js
-var Antfarm = require('../lib/antfarm'),
+var Antfarm = require('antfarm'),
     af = new Antfarm({
         log_out_level: "warning"
     });
@@ -21,7 +21,7 @@ var Antfarm = require('../lib/antfarm'),
 You can put your workflows in separate node modules in another directory and have Antfarm load them all.
 ```js
 // Import Antfarm
-var Antfarm = require('../lib/antfarm'),
+var Antfarm = require('antfarm'),
     af = new Antfarm({});
 
 // Load your workflow directory
