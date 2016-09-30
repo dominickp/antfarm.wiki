@@ -1,4 +1,4 @@
-# Antfarm
+## Overview
 The Antfarm object is the factory that creates all of the basic components.
 ```js
 var Antfarm = require('antfarm');
