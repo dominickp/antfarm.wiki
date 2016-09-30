@@ -2,7 +2,7 @@
 Webhooks allow you to trigger tunnels with an HTTP request. To make use of webhooks, you must provide Antfarm a port to start its included web server:
 ```js
 var af = new Antfarm({port:8081});
-// info    message > Server listening on: http://localhost:8081 actor > Environment
+// info    message > Server listening on: http://localhost:8081
 ```
 
 ## Webhook nests
@@ -11,8 +11,8 @@ Webhooks are created with the _createWebhookNest_ method of the [Antfarm](https:
 ```js
 var get_webhook = af.createWebhookNest("my_get_web_hook", "get");
 var any_webhook = af.createWebhookNest("my_any_web_hook");
-// info    message > Watching webhook GET /hooks/my_get_web_hook actor > Environment
-// info    message > Watching webhook ANY /hooks/my_any_web_hook actor > Environment
+// info    message > Watching webhook GET /hooks/my_get_web_hook
+// info    message > Watching webhook ANY /hooks/my_any_web_hook
 ```
 You can also pass an array of strings as the route path, which will generate a directory separated path:
 ```js
