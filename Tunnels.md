@@ -57,7 +57,7 @@ When an exception is thrown, the following fail runner is called.
 #### fail
 ```js
 // When a job fails, execute the following
-tunnel.fail(function(job, nest){
-    console.log("Job " + job.getName() + " failed!");
+tunnel.fail(function(job, nest, reason){
+    console.log("Job " + job.getName() + " failed: " + reason);
 });
 ```
