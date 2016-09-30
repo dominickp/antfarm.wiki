@@ -5,3 +5,4 @@
 * [Tunnels](https://github.com/dominickp/antfarm/wiki/Tunnels)
 * Workflow examples
     * [FTP to folder](https://github.com/dominickp/antfarm/wiki/Workflow-example:-FTP-to-folder)
+    * [Route via filetype](https://github.com/dominickp/antfarm/wiki/Workflow-example:-Route-via-filetype)
