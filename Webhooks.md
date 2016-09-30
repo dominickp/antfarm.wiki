@@ -85,7 +85,7 @@ _GET http://localhost:8081/hooks_
 ```
 
 ## Custom response
-If you'd like to return a custom response, you can do so by using the optional _handleRequest_ callback parameter when constructing the webhook. This callback is provided the request, response, job, and nest. It is up to you to complete the response by calling _.end_.
+If you'd like to return a custom HTTP response, you can do so by using the optional _handleRequest_ callback parameter when constructing the webhook. This callback is provided the request, response, job, and nest. It is up to you to complete the response by calling _.end_.
 
 ```js
 var webhook = af.createWebhookNest(["proof", "create"], "post", function(req, res, job, nest){
