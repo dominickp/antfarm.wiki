@@ -11,6 +11,13 @@ Webhooks are created with the _createWebhookNest_ method of the [Antfarm](https:
 ```js
 var get_webhook = af.createWebhookNest("my_get_web_hook", "get");
 var any_webhook = af.createWebhookNest("my_any_web_hook");
+// info    message > Watching webhook GET /hooks/my_get_web_hook actor > Environment
+// info    message > Watching webhook ANY /hooks/my_any_web_hook actor > Environment
+```
+You can also pass an array of strings as the route path, which will generate a directory separated path:
+```js
+var webhook = af.createWebhookNest(["proof", "create"], "post");
+// info    message > Watching webhook POST /hooks/proof/create actor > Environment
 ```
 
 Just like any other nest, they are assigned to tunnels via the _watch_ method:
