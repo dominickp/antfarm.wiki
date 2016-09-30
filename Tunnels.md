@@ -42,13 +42,13 @@ tunnel.runSync(function(job, nest, done){
 ```
 
 #### match
-The match runner pairs files together based on glob-like filename patterns. If a match is not found, the job fails with an orphan timeout.
+The match runner pairs files together based on glob-like filename patterns. If a match is not found, the job fails with an orphan timeout. A jobs object is returned, which is just an array of matched jobs.
 
 ```js
 // Match .pdf with .xml with a 1 minute timeout
 tunnel.match(["*.xml", "*_art.pdf"], 1, function(jobs){
     console.log("MATCHES FOUND " + jobs[0].getName(), jobs[1].getName());
-    // => MATCHES FOUND hello copy 5.xml hello copy 5_art.pdf
+    // => MATCHES FOUND myFile.xml myFile_art.pdf
 });
 ```
 
