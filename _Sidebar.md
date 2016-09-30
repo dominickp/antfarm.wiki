@@ -3,3 +3,5 @@
 * [Nests](https://github.com/dominickp/antfarm/wiki/Nests)
     * [Webhooks](https://github.com/dominickp/antfarm/wiki/Webhooks)
 * [Tunnels](https://github.com/dominickp/antfarm/wiki/Tunnels)
+* Workflow examples
+    * [FTP to folder](https://github.com/dominickp/antfarm/wiki/Workflow-example:-FTP-to-folder)
