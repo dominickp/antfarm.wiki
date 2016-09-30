@@ -2,6 +2,9 @@
 The Antfarm object is the factory that creates all of the basic components.
 ```js
 var Antfarm = require('antfarm');
+var af = new Antfarm();
+var folder = af.createFolderNest("/var/my/folder");
+var tunnel = af.createTunnel("My workflow");
 ```
 
 ## Options
