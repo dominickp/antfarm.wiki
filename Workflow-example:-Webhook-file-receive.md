@@ -19,7 +19,7 @@ tunnel.run(function(webhookJob){
     );
     webhookJob.getDataAsFileJob(function(fileJob){
         fileJob.rename(webhookJob.getUrlParameter("filename"));
-        fileJob.move(af.createFolderNest("/Users/dominickpeluso/Desktop/Proofs Out/"));
+        fileJob.move(af.createFolderNest("/Users/dominick/Desktop/Proofs Out/"));
     });
 });
 ```
