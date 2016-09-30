@@ -8,7 +8,7 @@ var tunnel = af.createTunnel("Hotfolder sorting workflow");
 
 ## Usage
 ### Nest watching
-Tunnels are triggered by the arrival of jobs in [nests](https://github.com/dominickp/antfarm/wiki/Nests). Tunnels can watch multiple nests.
+Tunnels are triggered by the arrival of [jobs](https://github.com/dominickp/antfarm/wiki/Jobs) in [nests](https://github.com/dominickp/antfarm/wiki/Nests). Tunnels can watch multiple nests.
 ```js
 // Attach the Nest to our Tunnel to watch for new files
 tunnel.watch(hotfolder)
