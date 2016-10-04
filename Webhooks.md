@@ -97,3 +97,6 @@ var webhook = af.createWebhookNest(["proof", "create"], "post", function(req, re
     }));
 });
 ```
+
+## Interfaces
+You can provide optional additional meta information for your webhook which can be used to render a user interface. This is done with the [createInterface](https://dominickp.github.io/antfarm/classes/webhooknest.html#createinterface) method.
