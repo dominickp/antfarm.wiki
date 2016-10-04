@@ -99,4 +99,77 @@ var webhook = af.createWebhookNest(["proof", "create"], "post", function(req, re
 ```
 
 ## Interfaces
-You can provide optional additional meta information for your webhook which can be used to render a user interface. This is done with the [createInterface](https://dominickp.github.io/antfarm/classes/webhooknest.html#createinterface) method.
+You can provide optional additional meta information for your webhook which can be used to render a user interface. This is done with the [createInterface](https://dominickp.github.io/antfarm/classes/webhooknest.html#createinterface) method. When constructed, a new route will become available which will describe the acceptable fields and the types of data the webhook expects.
+```js
+var ui = webhook.createInterface();
+// => GET /hooks-ui/proof/create
+```
+
+The global /hooks route will now display an additional parameter _interface_path_ for webhooks with a registered interface:
+
+```json
+[
+  {
+    "id": "HkOmpOgC",
+    "path": "/hooks/proof/create",
+    "nest": "proof,create",
+    "tunnel": "Webhook tunnel test",
+    "methods": {
+      "get": true
+    },
+    "interface_path": "/hooks-ui/proof/create"
+  }
+]
+``` 
+
+### Fields
+Fields are constructed with the [addField](https://dominickp.github.io/antfarm/classes/webhookinterface.html#addfield) method and take a [FieldOptions](https://dominickp.github.io/antfarm/interfaces/fieldoptions.html) object in its parameter. 
+
+```js
+ui.addField({
+    id: "job_number",
+    name: "Job Number",
+    type: "text"
+});
+ui.addField({
+    id: "action",
+    type: "select",
+    name: "Action",
+    acceptableValues: ["Append proof", "Submit new proof"],
+    required: true
+});
+ui.addField({
+    id: "csr_email",
+    placeholder: "john.smith@shawmutdelivers.com",
+    name: "CSR Email",
+    type: "text"
+});
+```
+
+Visiting the interface route for this webhook displays all of the field information:
+```json
+{
+  "fields": [
+    {
+      "id": "job_number",
+      "name": "Job Number",
+      "type": "text"
+    },
+    {
+      "id": "action",
+      "type": "select",
+      "name": "Action",
+      "acceptableValues": [
+        "Append proof",
+        "Submit new proof"
+      ],
+      "required": true
+    },
+    {
+      "id": "csr_email",
+      "placeholder": "john.smith@shawmutdelivers.com",
+      "name": "CSR Email"
+    }
+  ]
+}
+```
