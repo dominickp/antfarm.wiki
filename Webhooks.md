@@ -127,7 +127,6 @@ _GET http://localhost:8081/hooks_
 ### Fields
 Fields are constructed with the [addField](https://dominickp.github.io/antfarm/classes/webhookinterface.html#addfield) method and take a [FieldOptions](https://dominickp.github.io/antfarm/interfaces/fieldoptions.html) object in its parameter. 
 
-_GET http://localhost:8081/hooks-ui/proof/create_
 ```js
 ui.addField({
     id: "job_number",
@@ -149,7 +148,9 @@ ui.addField({
 });
 ```
 
-Visiting the interface route for this webhook displays all of the field information:
+Visiting the interface route for this webhook displays all of the field information.
+
+_GET http://localhost:8081/hooks-ui/proof/create_
 ```json
 {
   "fields": [
@@ -179,3 +180,29 @@ Visiting the interface route for this webhook displays all of the field informat
 
 Here is an example of how [antfarm-ui](https://github.com/dominickp/antfarm-ui) displays this information:
 <img src="https://i.imgur.com/dNTt822.png" width="600">
+
+### Checkpoints
+Webhook interfaces can also be tied to nests via the _checkNest_ method. This allows the interface to see pending jobs within a nest, allowing users to make decisions about how they should be processed.
+
+```js
+var pending = af.createAutoFolderNest("outfolder");
+ui.checkNest(pending);
+```
+
+The interface will now have a array of pending jobs that are waiting in the nest.
+_GET http://localhost:8081/hooks-ui/proof/create_ (excerpt)
+```json
+"jobs": [
+    {
+      "id": "rkUmCYeC",
+      "name": "hello copy 5art.pdf",
+      "path": "./example/automanaged/outfolder/hello copy 5art.pdf"
+    },
+    {
+      "id": "B1xU7RFxA",
+      "name": "hello copyart.pdf",
+      "path": "./example/automanaged/outfolder/hello copyart.pdf"
+    }
+]
+```
+
