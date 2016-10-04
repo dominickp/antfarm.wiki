@@ -106,8 +106,9 @@ var ui = webhook.createInterface();
 // => GET /hooks-ui/proof/create
 ```
 
-The global /hooks route will now display an additional parameter _interface_path_ for webhooks with a registered interface:
+The global /hooks route will now display an additional parameter _interface_path_ for webhooks with a registered interface.
 
+_GET http://localhost:8081/hooks_
 ```json
 [
   {
@@ -126,6 +127,7 @@ The global /hooks route will now display an additional parameter _interface_path
 ### Fields
 Fields are constructed with the [addField](https://dominickp.github.io/antfarm/classes/webhookinterface.html#addfield) method and take a [FieldOptions](https://dominickp.github.io/antfarm/interfaces/fieldoptions.html) object in its parameter. 
 
+_GET http://localhost:8081/hooks-ui/proof/create_
 ```js
 ui.addField({
     id: "job_number",
