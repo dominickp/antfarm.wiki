@@ -74,6 +74,7 @@ When using webhooks, you can send a GET request to /hooks which will return a JS
 _GET http://localhost:8081/hooks_
 ```json[
   {
+    "id": "HkOmpOgC",
     "path": "/hooks/proof/create",
     "nest": "proof,create",
     "tunnel": "Webhook tunnel test",
