@@ -177,5 +177,5 @@ Visiting the interface route for this webhook displays all of the field informat
 }
 ```
 
-Here is an example of how antfarm-ui displays this information:
+Here is an example of how [antfarm-ui](https://github.com/dominickp/antfarm-ui) displays this information:
 <img src="https://i.imgur.com/dNTt822.png" width="600">
