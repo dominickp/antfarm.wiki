@@ -100,9 +100,9 @@ var webhook = af.createWebhookNest(["proof", "create"], "post", function(req, re
 ```
 
 ## Interfaces
-You can provide optional additional meta information for your webhook which can be used to render a user interface. This is done with the [createInterface](https://dominickp.github.io/antfarm/classes/webhooknest.html#createinterface) method. When constructed, a new route will become available which will describe the acceptable fields and the types of data the webhook expects.
+You can provide optional additional meta information for your webhook which can be used to render a user interface. This is done with the [InterfaceManager](https://dominickp.github.io/antfarm/classes/interfacemanager.html) which is created via the [getInterfaceManager](https://dominickp.github.io/antfarm/classes/webhooknest.html#getinterfacemanager) method. When constructed, a new route will become available which will describe the acceptable fields and the types of data the webhook expects.
 ```js
-var ui = webhook.createInterface();
+var im = webhook.getInterfaceManager();
 // => GET /hooks-ui/proof/create
 ```
 
@@ -128,19 +128,19 @@ _GET http://localhost:8081/hooks_
 Fields are constructed with the [addField](https://dominickp.github.io/antfarm/classes/webhookinterface.html#addfield) method and take a [FieldOptions](https://dominickp.github.io/antfarm/interfaces/fieldoptions.html) object in its parameter. 
 
 ```js
-ui.addField({
+im.addField({
     id: "job_number",
     name: "Job Number",
     type: "text"
 });
-ui.addField({
+im.addField({
     id: "action",
     type: "select",
     name: "Action",
     acceptableValues: ["Append proof", "Submit new proof"],
     required: true
 });
-ui.addField({
+im.addField({
     id: "csr_email",
     placeholder: "john.smith@shawmutdelivers.com",
     name: "CSR Email",
@@ -148,7 +148,7 @@ ui.addField({
 });
 ```
 
-Visiting the interface route for this webhook displays all of the field information.
+Visiting the interface route for this webhook (via GET) displays all of the field information.
 
 _GET http://localhost:8081/hooks-ui/proof/create_
 ```json
