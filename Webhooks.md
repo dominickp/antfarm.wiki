@@ -92,11 +92,11 @@ If you'd like to return a custom HTTP response, you can do so by using the optio
 ```js
 var webhook = af.createWebhookNest(["proof", "create"], "post", function(req, res, job, nest){
     res.setHeader("Content-Type", "application/json; charset=utf-8");
-    res.end(JSON.stringify({
+    res.json({
         job_name: job.getName(),
         job_id: job.getId(),
         message: "Proof created!"
-    }));
+    });
 });
 ```
 
