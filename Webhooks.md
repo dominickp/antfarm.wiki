@@ -87,7 +87,7 @@ _GET http://localhost:8081/hooks_
 ```
 
 ## Custom response
-If you'd like to return a custom HTTP response, you can do so by using the optional _handleRequest_ callback parameter when constructing the webhook. This callback is provided the request, response, job, and nest. It is up to you to complete the response by calling _.end_.
+If you'd like to return a custom HTTP response, you can do so by using the optional _handleRequest_ callback parameter when constructing the webhook. This callback is provided the [request](http://expressjs.com/en/api.html#req), [response](http://expressjs.com/en/api.html#res), [job](https://dominickp.github.io/antfarm/classes/webhookjob.html), and [nest](https://dominickp.github.io/antfarm/classes/webhooknest.html). It is up to you to complete the response.
 
 ```js
 var webhook = af.createWebhookNest(["proof", "create"], "post", function(req, res, job, nest){
