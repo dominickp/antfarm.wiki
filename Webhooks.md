@@ -39,34 +39,35 @@ tunnel.run(function(webhookJob){
 ### Accessing request body
 To make accessing the request body easier, some helper methods are available.
 
-If, for example, you are POSTing a raw string request body to your webhook, you can access it like so:
-```js
-webhookJob.getDataAsString(function(string){
-    console.log(string);
-});
-```
+#### Receiving files
+If you're using the POST method, you can send files in encoded as _multipart/form-data_. To retreive these files, you can use the [getFormDataFiles](https://dominickp.github.io/antfarm/classes/webhookjob.html#getformdatafiles) method which returns an array of [FileJobs](https://dominickp.github.io/antfarm/classes/filejob.html).
 
 If you're sending binary data, like files, to your webhook, you can use the following:
 ```js
-webhookJob.getDataAsFileJob(function(fileJob){
-    fileJob.rename("myFile.zip");
-    fileJob.move(af.createFolderNest("/Users/dominickpeluso/Desktop/"));
+webhookJob.getFormDataFiles(function(files){
+    files.forEach(function(fileJob){
+        fileJob.rename("myFile.zip");
+        fileJob.move(af.createFolderNest("/Users/dominickpeluso/Desktop/"));
+    });
 });
 ```
 
-### Accessing request query parameters
+### Accessing query string values
 Query string parameters can easily be accessed by the following method:
 ```js
 // Webhook URL: /hooks/my/hook?customer_id=MyCust
-var customer_id = webhookJob.getUrlParameter("customer_id");
+var customer_id = webhookJob.getQueryStringValue("customer_id");
 // customer_id => MyCust
 ```
 You can also access all of them in an object:
 ```js
 // Webhook URL: /hooks/my/hook?customer_id=MyCust&file_name=MyFile.zip
-var query = webhookJob.getUrlParameters();
+var query = webhookJob.getQueryStringValues();
 // query => {customer_id: "MyCust", file_name: "MyFile.zip"}
 ```
+
+### Accessing form data values
+Similarly, the [getFormDataValue](https://dominickp.github.io/antfarm/classes/webhookjob.html#getformdatavalue) and [getFormDataValues](https://dominickp.github.io/antfarm/classes/webhookjob.html#getformdatavalue) methods return field values from form data.
 
 ## Available hooks
 When using webhooks, you can send a GET request to /hooks which will return a JSON array of available webhooks.
