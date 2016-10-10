@@ -1,0 +1,22 @@
+# Transferring between S3 buckets
+
+```js
+var Antfarm = require('../lib/antfarm'),
+    af = new Antfarm({
+        log_out_level: "debug"
+    });
+
+var input_bucket = af.createS3Nest("antfarm-test", "", 5, true);
+var output_bucket = af.createS3Nest("antfarm-test-output", "", 5, true);
+
+var tunnel = af.createTunnel("S3 download workflow");
+
+tunnel.watch(input_bucket);
+
+tunnel.run(function(job, nest) {
+    console.log("Download job" + job.getName() + " from input bucket!");
+    job.move(bucket_out, function() {
+        console.log("Uploaded to output bucket");
+    });
+});
+```
