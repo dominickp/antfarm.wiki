@@ -8,3 +8,4 @@
     * [Route via filetype](https://github.com/dominickp/antfarm/wiki/Workflow-example:-Route-via-filetype)
     * [Matching files together](https://github.com/dominickp/antfarm/wiki/Workflow-example:-Matching-files-together)
     * [Webhook file receive](https://github.com/dominickp/antfarm/wiki/Workflow-example:-Webhook-file-receive)
+    * [Transfer between S3 buckets](https://github.com/dominickp/antfarm/wiki/Workflow-example:-Transfer-between-S3-buckets)
