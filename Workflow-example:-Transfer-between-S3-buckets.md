@@ -14,7 +14,7 @@ var tunnel = af.createTunnel("S3 download workflow");
 tunnel.watch(input_bucket);
 
 tunnel.run(function(job, nest) {
-    console.log("Download job" + job.getName() + " from input bucket!");
+    console.log("Downloaded job" + job.getName() + " from input bucket!");
     job.move(bucket_out, function() {
         console.log("Uploaded to output bucket");
     });
