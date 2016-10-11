@@ -8,8 +8,8 @@ var Antfarm = require('../lib/antfarm'),
         log_out_level: "debug"
     });
 
-var input_bucket = af.createS3Nest("antfarm-test", "", 5, true);
-var output_bucket = af.createS3Nest("antfarm-test-output", "", 5, true);
+var input_bucket = af.createS3Nest("my-input-bucket", "", 5, true);
+var output_bucket = af.createS3Nest("my-output-bucket", "", 5, true);
 
 var tunnel = af.createTunnel("S3 download workflow");
 
