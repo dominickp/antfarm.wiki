@@ -1,5 +1,7 @@
 # Transferring between S3 buckets
 
+<img src="https://i.imgur.com/v2tZqT5.png" width="400">
+
 ```js
 var Antfarm = require('../lib/antfarm'),
     af = new Antfarm({
