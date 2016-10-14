@@ -1,8 +1,4 @@
 ## Overview
-
-
-
-## Interfaces
 You can provide optional additional meta information for your webhook which can be used to render a user interface. This is done with the [InterfaceManager](https://dominickp.github.io/antfarm/classes/interfacemanager.html) which is created via the [getInterfaceManager](https://dominickp.github.io/antfarm/classes/webhooknest.html#getinterfacemanager) method. When constructed, a new route will become available which will describe the acceptable fields and the types of data the webhook expects.
 ```js
 var im = webhook.getInterfaceManager();
