@@ -15,7 +15,9 @@ With an [S3Nest](https://dominickp.github.io/antfarm/classes/s3nest.html), you c
 With an [FtpNest](https://dominickp.github.io/antfarm/classes/ftpnest.html), you can watch an FTP directory for new files every few minutes. It can be constructed via the [createFtpNest](https://dominickp.github.io/antfarm/classes/antfarm.html) method.
 
 ### Webhook
-A [WebhookNest](https://dominickp.github.io/antfarm/classes/webhooknest.html) allows you to listen for HTTP requests. When an HTTP request is received, a new job is triggered. This allows you to integrate external systems into your automation logic. It can be constructed via the [createWebhookNest](https://dominickp.github.io/antfarm/classes/antfarm.html) method. See the [Webhooks](https://github.com/dominickp/antfarm/wiki/Webhooks) wiki page for more on their usage.
+A [WebhookNest](https://dominickp.github.io/antfarm/classes/webhooknest.html) allows you to listen for HTTP requests. When an HTTP request is received, a new job is triggered. This allows you to integrate external systems into your automation logic. It can be constructed via the [createWebhookNest](https://dominickp.github.io/antfarm/classes/antfarm.html) method. 
+
+See the [Webhooks](https://github.com/dominickp/antfarm/wiki/Webhooks) wiki page for more on their usage.
 
 ## Usage
 ### Tunnel watching
