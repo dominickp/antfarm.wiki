@@ -88,9 +88,7 @@ _GET http://localhost:8081/hooks_
     "path": "/hooks/proof/create",
     "nest": "proof,create",
     "tunnel": "Webhook tunnel test",
-    "methods": {
-      "post": true
-    }
+    "method": "post"
   }
 ]
 ```
