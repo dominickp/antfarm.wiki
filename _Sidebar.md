@@ -2,6 +2,7 @@
 * [Jobs](https://github.com/dominickp/antfarm/wiki/Jobs)
 * [Nests](https://github.com/dominickp/antfarm/wiki/Nests)
     * [Webhooks](https://github.com/dominickp/antfarm/wiki/Webhooks)
+        * [Interfaces](https://github.com/dominickp/antfarm/wiki/Webhook-Interfaces)
 * [Tunnels](https://github.com/dominickp/antfarm/wiki/Tunnels)
 * Example workflows
     * [FTP to folder](https://github.com/dominickp/antfarm/wiki/Workflow-example:-FTP-to-folder)
