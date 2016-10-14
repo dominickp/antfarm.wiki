@@ -21,7 +21,7 @@ _GET http://localhost:8081/hooks_
 ]
 ``` 
 
-### Fields
+## Fields
 Fields are constructed with the [addField](https://dominickp.github.io/antfarm/classes/webhookinterface.html#addfield) method and take a [FieldOptions](https://dominickp.github.io/antfarm/interfaces/fieldoptions.html) object in its constructor. 
 
 ```js
@@ -76,9 +76,40 @@ _GET http://localhost:8081/hooks-ui/proof/create_
 ```
 
 Here is an example of how [antfarm-ui](https://github.com/dominickp/antfarm-ui) displays this information:
+
 <img src="https://i.imgur.com/dNTt822.png" width="600">
 
-### Checkpoints
+## Steps
+Steps allow you to control or change your UI based on request parameters sent to the webhook interface itself. You can use this to validate or check field values and then add more fields to the interface. In the example below, we use the method [getField](https://dominickp.github.io/antfarm/classes/webhookinterface.html#getfield) to get the field from the interface instance and modify its properties, making it read only.
+
+When the step is completed, you should call the [completeStep](https://dominickp.github.io/antfarm/classes/webhookinterface.html#completestep) method which will remove it from the interface. In antfarm-ui, the submit button is not displayed if any steps remain.
+
+```js
+im.addStep("Check job number", function(webhookJob, webhookInterface, step, done) {
+
+    if(webhookJob.getParameter("job_number").length == 6) {
+
+        // Make job number read only
+        var jobNumberField = webhookInterface.getField("job_number");
+        jobNumberField.readonly = true;
+
+        webhookInterface.addField({
+            id: "file",
+            name: "File",
+            type: "file",
+            tooltip: "Here is a tooltip"
+        });
+
+        webhookInterface.completeStep(step);
+
+    } else {
+        step.failure = "Job number was not 6 characters.";
+    }
+    done();
+});
+```
+
+## Checkpoints
 Webhook interfaces can also be tied to nests via the _checkNest_ method. This allows the interface to see pending jobs within a nest, allowing users to make decisions about how they should be processed.
 
 ```js
