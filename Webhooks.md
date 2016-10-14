@@ -27,7 +27,7 @@ tunnel.watch(get_webhook);
 ```
 
 ## Webhook jobs
-Jobs created from webhooks have methods to get the entire Node [http](https://nodejs.org/api/http.html) ServerRequest and ServerResponse objects. You can use these objects to access the headers or body of the request.
+Jobs created from webhooks have methods to get the entire Express [request](http://expressjs.com/en/api.html#req) and [response](http://expressjs.com/en/api.html#res) objects. You can use these objects to access the headers or body of the request directly, if needed.
 
 ```js
 tunnel.run(function(webhookJob){
@@ -42,11 +42,10 @@ To make accessing the request body easier, some helper methods are available.
 #### Receiving files
 If you're using the POST method, you can send files in encoded as _multipart/form-data_. To retreive these files, you can use the [getFormDataFiles](https://dominickp.github.io/antfarm/classes/webhookjob.html#getformdatafiles) method which returns an array of [FileJobs](https://dominickp.github.io/antfarm/classes/filejob.html).
 
-If you're sending binary data, like files, to your webhook, you can use the following:
 ```js
+// Move each file received to the desktop
 webhookJob.getFormDataFiles(function(files){
     files.forEach(function(fileJob){
-        fileJob.rename("myFile.zip");
         fileJob.move(af.createFolderNest("/Users/dominickpeluso/Desktop/"));
     });
 });
