@@ -92,8 +92,22 @@ _GET http://localhost:8081/hooks_
   }
 ]
 ```
-
-## Custom response
+## Responses
+When making a request to a webhook, antfarm must send a response.
+### Standard response
+```json
+{
+  "message": "Job B1EI_RTA was created!",
+  "job": {
+    "id": "B1EI_RTA",
+    "name": "Webhook Job"
+  },
+  "nest": {
+    "name": "test,example"
+  }
+}
+```
+### Custom response
 If you'd like to return a custom HTTP response, you can do so by using the optional _handleRequest_ callback parameter when constructing the webhook. This callback is provided the [request](http://expressjs.com/en/api.html#req), [response](http://expressjs.com/en/api.html#res), [job](https://dominickp.github.io/antfarm/classes/webhookjob.html), and [nest](https://dominickp.github.io/antfarm/classes/webhooknest.html). It is up to you to complete the response.
 
 ```js
