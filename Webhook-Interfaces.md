@@ -123,7 +123,7 @@ ui.checkNest(pending);
 The interface will now have a array of pending jobs that are waiting in the nest.
 _GET http://localhost:8081/hooks-ui/proof/create_ (excerpt)
 ```json
-"jobs": [
+"heldJobs": [
     {
       "id": "rkUmCYeC",
       "name": "hello copy 5art.pdf",
@@ -137,3 +137,25 @@ _GET http://localhost:8081/hooks-ui/proof/create_ (excerpt)
 ]
 ```
 
+You can then access these held jobs with the getHeldJob method on the nest with the held job. For example:
+```js
+var tunnel = af.createTunnel("Checkpoint example");
+var webhook = af.createWebhookNest(["test", "example"], "get");
+var holding_folder = af.createAutoFolderNest(["test", "checkpoint"]);
+
+var im = webhook.getInterfaceManager();
+
+// Watch for jobs, hold, and provide to the interface.
+im.checkNest(holding_folder);
+
+tunnel.watch(webhook);
+
+tunnel.run(function(job, nest){
+    // Get the job_id from the webhook request
+    var job_id = job.getParameter("job_id");
+    // Get the held job from the holding folder
+    var checkpoint_job = holding_folder.getHeldJob(job_id);
+    // Move somewhere else
+    checkpoint_job.move(af.createAutoFolderNest(["test", "outfolder"]));
+});
+```
