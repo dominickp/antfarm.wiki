@@ -21,8 +21,41 @@ _GET http://localhost:8081/hooks_
 ]
 ``` 
 
-## Sessions, manager, and the interface instance
-Coming
+## Sessions
+Webhook interfaces will have an auto-generated session ID. This session ID is used to keep track of the progress of step events while making requests to the UI. If you make a request to the UI without providing a valid active session ID, a new UI session is created. 
+
+Sessions can be specified via the querystring or form data values:
+
+```js
+// GET http://localhost:8081/hooks-ui/test/example?sessionId=H1fC0c2RA
+{
+  "sessionId": "H1fC0c2RA",
+  "fields": [],
+  "heldJobs": [
+    {
+      "id": "B17FWOhCA",
+      "name": "test.txt",
+      "path": "./example/automanaged/test/checkpoint/test.txt"
+    }
+  ],
+  "steps": [],
+  "metadata": {
+    "interfaceProperties": []
+  }
+}
+```
+
+### Interface instances
+The interface manager which is used to add steps and fields within your workflow is decoupled from the actual interface instance. This is so you can manipulate the interface instance (which is tied to a session) depending on the initial behavior.
+
+Interface instances are only available through the callback of some methods like addStep:
+
+```js
+var im = webhook.getInterfaceManager();
+im.addStep("Check job number", function(webhookJob, webhookInterface, step, done) {
+    // webhookInterface is an interface instance...
+});
+```
 
 ## Fields
 Fields are constructed with the [addField](https://dominickp.github.io/antfarm/classes/webhookinterface.html#addfield) method and take a [FieldOptions](https://dominickp.github.io/antfarm/interfaces/fieldoptions.html) object in its constructor. 
