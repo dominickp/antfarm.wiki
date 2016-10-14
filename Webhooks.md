@@ -6,7 +6,7 @@ var af = new Antfarm({port:8081});
 ```
 
 ## Webhook nests
-Webhooks are created with the _createWebhookNest_ method of the [Antfarm](https://dominickp.github.io/antfarm/classes/antfarm.html) object. The two parameters this method takes are the route path and the HTTP method. If you provide "all" as the HTTP method or do not provide an HTTP method, any HTTP method will trigger this webhook.
+Webhooks are created with the [createWebhookNest](https://dominickp.github.io/antfarm/classes/antfarm.html#createwebhooknest) method of the [Antfarm](https://dominickp.github.io/antfarm/classes/antfarm.html) object. The two parameters this method takes are the route path and the HTTP method. If you provide "all" as the HTTP method or do not provide an HTTP method, any HTTP method will trigger this webhook.
 
 ```js
 var get_webhook = af.createWebhookNest("my_get_web_hook", "get");
