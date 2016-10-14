@@ -30,6 +30,7 @@ tunnel.watch(get_webhook);
 Jobs created from webhooks have methods to get the entire Express [request](http://expressjs.com/en/api.html#req) and [response](http://expressjs.com/en/api.html#res) objects. You can use these objects to access the headers or body of the request directly, if needed.
 
 ```js
+// Log the headers received
 tunnel.run(function(webhookJob){
     var req = webhookJob.getRequest();
     console.log(req.headers);
@@ -51,21 +52,30 @@ webhookJob.getFormDataFiles(function(files){
 });
 ```
 
-### Accessing query string values
-Query string parameters can easily be accessed by the following method:
+### Accessing query string or form data values
+Query string or form data parameters can easily be accessed via the [getParameter](https://dominickp.github.io/antfarm/classes/webhookjob.html#getparameter) and [getParameters](https://dominickp.github.io/antfarm/classes/webhookjob.html#getparameter) methods.
+
 ```js
-// Webhook URL: /hooks/my/hook?customer_id=MyCust
-var customer_id = webhookJob.getQueryStringValue("customer_id");
+// GET: /hooks/my/hook?customer_id=MyCust
+var customer_id = webhookJob.getParameter("customer_id");
 // customer_id => MyCust
 ```
-You can also access all of them in an object:
+
 ```js
-// Webhook URL: /hooks/my/hook?customer_id=MyCust&file_name=MyFile.zip
+// POST [form-data {customer_id: MyCust}]: /hooks/my/hook
+var customer_id = webhookJob.getParameter("customer_id");
+// customer_id => MyCust
+```
+#### Access only query string values
+If you don't want the form data and query string merged, you can access query string values via the [getQueryStringValue](https://dominickp.github.io/antfarm/classes/webhookjob.html#getquerystringvalue) and [getQueryStringValues](https://dominickp.github.io/antfarm/classes/webhookjob.html#getquerystringvalue) methods.
+
+```js
+// GET: /hooks/my/hook?customer_id=MyCust&file_name=MyFile.zip
 var query = webhookJob.getQueryStringValues();
 // query => {customer_id: "MyCust", file_name: "MyFile.zip"}
 ```
 
-### Accessing form data values
+#### Accessing only form data values
 Similarly, the [getFormDataValue](https://dominickp.github.io/antfarm/classes/webhookjob.html#getformdatavalue) and [getFormDataValues](https://dominickp.github.io/antfarm/classes/webhookjob.html#getformdatavalue) methods return field values from form data.
 
 ## Available hooks
