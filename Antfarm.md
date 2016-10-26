@@ -19,7 +19,7 @@ var Antfarm = require('antfarm'),
 
 ###Example
 
-email_credentials:
+Configuring your email credentials
 
 ```js
 var Antfarm = require('antfarm'),
