@@ -14,6 +14,15 @@ When instantiating Antfarm, you may pass it an [antfarm options](https://dominic
 var Antfarm = require('antfarm'),
     af = new Antfarm({
         log_out_level: "warning"
+        email_credentials: {
+            host: "smtp.gmail.com",
+            port: 465,
+            secure: true,
+            auth: {
+                user: "noreply@gmail.com",
+                pass: "emailpassword123",
+            }
+        }
     });
 ```
 
