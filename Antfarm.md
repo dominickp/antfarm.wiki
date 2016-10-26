@@ -17,7 +17,9 @@ var Antfarm = require('antfarm'),
     });
 ```
 
-* email_credentials
+###Example
+
+email_credentials
 
 ```js
 var Antfarm = require('antfarm'),
