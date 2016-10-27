@@ -8,6 +8,15 @@ A [FolderNest](https://dominickp.github.io/antfarm/classes/foldernest.html) is o
 ### Auto managed folder
 Like a folder, but this root directory is automatically managed. You must use the _auto_managed_folder_directory_ option to use this feature. It can be constructed with the [createAutoFolderNest](https://dominickp.github.io/antfarm/classes/antfarm.html#createautofoldernest) method.
 
+```js
+var af = new Antfarm({            
+    auto_managed_folder_directory: __dirname + "/automanaged",
+});
+
+var hotfolder = af.createAutoFolderNest(["hotfolders", "mail-send"]);
+// creates ./automanaged/hotfolders/mail-send
+```
+
 ### S3
 With an [S3Nest](https://dominickp.github.io/antfarm/classes/s3nest.html), you can watch an S3 bucket for new objects every few minutes. It can be constructed via the [createS3Nest](https://dominickp.github.io/antfarm/classes/antfarm.html) method.
 
