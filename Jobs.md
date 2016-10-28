@@ -31,8 +31,8 @@ These are the current types:
 Even though jobs are JS objects and properties can be assigned to them anywhere, there is a special getter and setter for saving job data.
 
 ```js
-    job.setPropertyValue("My Job Number", 123456);
-    console.log("Got ", job.getPropertyValue("My Job Number")); // 123456
+job.setPropertyValue("My Job Number", 123456);
+console.log("Got ", job.getPropertyValue("My Job Number")); // Got 123456
 ```
 
 Property values can be any type, even deep objects. The advantage of using property values is if you pack a job, the property values will be restored upon unpacking.
