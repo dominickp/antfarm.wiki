@@ -24,6 +24,18 @@ These are the current types:
 * [FolderJob](https://dominickp.github.io/antfarm/classes/folderjob.html)
 * [FtpFileJob](https://dominickp.github.io/antfarm/classes/ftpfilejob.html)
 * [WebHookJob](https://dominickp.github.io/antfarm/classes/webhookjob.html)
+* [S3FileJob](https://dominickp.github.io/antfarm/classes/s3filejob.html)
+* [PackedJob](https://dominickp.github.io/antfarm/classes/packedjob.html)
+
+### Setting property values
+Even though jobs are JS objects and properties can be assigned to them anywhere, there is a special getter and setter for saving job data.
+
+```js
+    job.setPropertyValue("My Job Number", 123456);
+    console.log("Got ", job.getPropertyValue("My Job Number")); // 123456
+```
+
+Property values can be any type, even deep objects. The advantage of using property values is if you pack a job, the property values will be restored upon unpacking.
 
 ### Transferring to other tunnels
 Jobs can be easily transferred to other [tunnels](https://github.com/dominickp/antfarm/wiki/Tunnels) with the transfer method.
@@ -48,5 +60,44 @@ tunnel.run(function(job, nest){
     job.move(ftp_nest, function(){
         // Moved
     });
+});
+```
+
+### Packing
+Packing allows you to store jobs with their properties on the filesystem, removing them from antfarm's memory. Packing produces a PackedJob, which can be unpacked in another tunnel at a later time.
+
+```js
+/* -------- Write pack ----------- */
+var tunnel = af.createTunnel("Write properties and pack");
+
+tunnel.watch(in_folder);
+
+tunnel.run(function(job, nest){
+
+    console.log("Packing...", job.getName());
+
+    job.setPropertyValue("My Job Number", 123456);
+
+    // pack job
+    job.pack(function(packJob){
+        packJob.move(packed_folder);
+    });
+
+});
+
+/* -------- Read pack ----------- */
+var tunnel2 = af.createTunnel("Unpack and read properties");
+tunnel2.watch(packed_folder);
+
+tunnel2.run(function(packedJob, nest){
+
+    console.log("Unpacking...", packedJob.getName(),  packedJob.getPath());
+
+    packedJob.unpack(function(unpackedJob){
+        console.log("Unpacked", unpackedJob.getName(), unpackedJob.getPropertyValue("My Job Number"));
+        unpackedJob.move(unpacked_folder);
+        packedJob.remove();
+    });
+    
 });
 ```
