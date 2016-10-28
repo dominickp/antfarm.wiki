@@ -78,7 +78,7 @@ tunnel.run(function(job, nest){
 
     job.setPropertyValue("My Job Number", 123456);
 
-    // pack job
+    // Pack method, provides a PackedJob in a callback
     job.pack(function(packJob){
         packJob.move(packed_folder);
     });
@@ -93,6 +93,7 @@ tunnel2.run(function(packedJob, nest){
 
     console.log("Unpacking...", packedJob.getName(),  packedJob.getPath());
 
+    // Unpack method, provides the original (unpacked) job in the callback
     packedJob.unpack(function(unpackedJob){
         console.log("Unpacked", unpackedJob.getName(), unpackedJob.getPropertyValue("My Job Number"));
         unpackedJob.move(unpacked_folder);
