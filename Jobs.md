@@ -91,11 +91,12 @@ tunnel2.watch(packed_folder);
 
 tunnel2.run(function(packedJob, nest){
 
-    console.log("Unpacking...", packedJob.getName(),  packedJob.getPath());
+    console.log("Unpacking...", packedJob.getName());
 
     // Unpack method, provides the original (unpacked) job in the callback
     packedJob.unpack(function(unpackedJob){
-        console.log("Unpacked", unpackedJob.getName(), unpackedJob.getPropertyValue("My Job Number"));
+        console.log("Unpacked job number", unpackedJob.getPropertyValue("My Job Number"));
+        // Unpacked job number 123456
         unpackedJob.move(unpacked_folder);
         packedJob.remove();
     });
