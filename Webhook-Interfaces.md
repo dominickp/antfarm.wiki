@@ -51,7 +51,7 @@ The interface manager which is used to add steps and fields within your workflow
 Interface instances are only available through the callback of some methods like addStep:
 
 ```js
-var im = webhook.getInterfaceManager();
+var im = webhook.interfaceManager;
 im.addStep("Check job number", function(webhookJob, webhookInterface, step, done) {
     // webhookInterface is an interface instance...
 });
@@ -176,7 +176,7 @@ var tunnel = af.createTunnel("Checkpoint example");
 var webhook = af.createWebhookNest(["test", "example"], "get");
 var holding_folder = af.createAutoFolderNest(["test", "checkpoint"]);
 
-var im = webhook.getInterfaceManager();
+var im = webhook.interfaceManager;
 
 // Watch for jobs, hold, and provide to the interface.
 im.checkNest(holding_folder);
