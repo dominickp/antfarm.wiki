@@ -32,7 +32,7 @@ Jobs created from webhooks have methods to get the entire Express [request](http
 ```js
 // Log the headers received
 tunnel.run(function(webhookJob){
-    var req = webhookJob.getRequest();
+    var req = webhookJob.request;
     console.log(req.headers);
 });
 ```
