@@ -18,7 +18,7 @@ tunnel.watch(hotfolder);
 // When a new file is found, execute the following
 tunnel.run(function(job, nest){
     // Move PDFs to one folder, all others to another
-    if(job.getExtension() == "pdf"){
+    if(job.extension === "pdf"){
         job.move(af.createFolderNest("/var/out/pdf"));
     } else {
         job.move(af.createFolderNest("/var/out/others"));
@@ -27,6 +27,6 @@ tunnel.run(function(job, nest){
 
 // When a job fails, execute the following
 tunnel.fail(function(job, nest, reason){
-    console.log("Job " + job.getName() + " failed:" + reason);
+    console.log("Job " + job.name + " failed:" + reason);
 });
 ```
