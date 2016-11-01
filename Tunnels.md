@@ -47,7 +47,7 @@ The match runner pairs files together based on glob-like filename patterns. If a
 ```js
 // Match .pdf with .xml with a 1 minute timeout
 tunnel.match(["*.xml", "*_art.pdf"], 1, function(jobs){
-    console.log("MATCHES FOUND " + jobs[0].getName(), jobs[1].getName());
+    console.log("MATCHES FOUND " + jobs[0].name, jobs[1].name);
     // => MATCHES FOUND myFile.xml myFile_art.pdf
 });
 ```
@@ -58,6 +58,6 @@ When an exception is thrown, the following fail runner is called.
 ```js
 // When a job fails, execute the following
 tunnel.fail(function(job, nest, reason){
-    console.log("Job " + job.getName() + " failed: " + reason);
+    console.log("Job " + job.name + " failed: " + reason);
 });
 ```
