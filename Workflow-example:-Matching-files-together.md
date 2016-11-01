@@ -11,12 +11,12 @@ tunnel.watch(hotfolder);
 
 // Match .pdf with .xml with a 1 minute timeout
 tunnel.match(["*.xml", "*_art.pdf"], 1, function(jobs){
-    console.log("MATCHES FOUND " + jobs[0].getName(), jobs[1].getName());
+    console.log("MATCHES FOUND " + jobs[0].name, jobs[1].name);
     // => MATCHES FOUND myFile.xml myFile_art.pdf
 });
 
 // Orphaned files fail out
 tunnel.fail(function(job, nest, reason){
-    console.log("Job " + job.getName() + " failed:" + reason);
+    console.log("Job " + job.name + " failed:" + reason);
 });
 ```
