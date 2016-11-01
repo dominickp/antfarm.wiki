@@ -16,9 +16,9 @@ var tunnel = af.createTunnel("S3 download workflow");
 tunnel.watch(input_bucket);
 
 tunnel.run(function(job, nest) {
-    console.log("Downloaded job" + job.getName() + " from input bucket!");
+    console.log("Downloaded job" + job.name + " from input bucket!");
     job.move(bucket_out, function(s3Job) {
-        console.log("Uploaded to " + s3Job.getPath());
+        console.log("Uploaded to " + s3Job.path);
     });
 });
 ```
