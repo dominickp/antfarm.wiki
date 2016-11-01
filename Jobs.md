@@ -5,14 +5,14 @@ Jobs are objects which are produced from a given nest which trigger behavior. In
 Within a [tunnel](https://github.com/dominickp/antfarm/wiki/Tunnels) runner, job objects are provided.
 ```js
 tunnel.run(function(job, nest, done){
-    console.log(job.getName());
+    console.log(job.name); // "myFile.pdf"
 });
 ```
 
 ### Basic methods
 Depending on what nest your job came from, you may get a different type of job. Each type of job has a different set of methods, although many are common.
 ```js
-if(job.getExtension() == "pdf"){
+if(job.extension === "pdf"){
     // Do stuff to PDFs
 } else {
     // Do stuff to all others
@@ -45,7 +45,7 @@ tunnel1.run(function(job, nest){
     job.transfer(tunnel2);
 });
 tunnel2.run(function(job){
-    console.log("Got " + job.getName() + " in tunnel " + tunnel2.getName());
+    console.log("Got " + job.name + " in tunnel " + tunnel2.name);
 });
 ```
 
@@ -91,7 +91,7 @@ tunnel2.watch(packed_folder);
 
 tunnel2.run(function(packedJob, nest){
 
-    console.log("Unpacking...", packedJob.getName());
+    console.log("Unpacking...", packedJob.name);
 
     // Unpack method, provides the original (unpacked) job in the callback
     packedJob.unpack(function(unpackedJob){
