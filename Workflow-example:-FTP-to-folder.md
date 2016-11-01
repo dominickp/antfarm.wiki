@@ -17,6 +17,6 @@ ftp_tunnel.run(function(job, nest){
 });
 
 ftp_tunnel.fail(function(job, nest, reason){
-    console.log("Job " + job.getName() + " failed:" + reason);
+    console.log("Job " + job.name + " failed:" + reason);
 });
 ```
